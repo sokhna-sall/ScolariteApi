@@ -1,0 +1,9 @@
+tests:
+  nbEtudiants: ${NB_ETUDIANTS:100}
+  tauxHomme: ${TAUX_HOMME:0.45}
+  tauxSN: ${TAUX_SN:0.97}
+scolarite:
+  responsable:
+    prenom: Khardiata
+    nom: Ndiaye
+    email: ndiaye.khardiata@ept.edu.sn
