@@ -27,7 +27,7 @@ import java.util.Random;
 @Component
 public class InitEtudiant implements CommandLineRunner {
 
-//    @Value("${scolarite.responsable.email}")
+    //    @Value("${scolarite.responsable.email}")
 //    private String emailScolarite;
     @Value("${tests.nbEtudiants}")
     private Integer nbEtudiantsToCreate;
@@ -38,10 +38,10 @@ public class InitEtudiant implements CommandLineRunner {
     @Value("${tests.tauxSN}")
     private Double tauxSN;
 
-//    @Autowired
+    //    @Autowired
     private final EtudiantRepository etudiantRepository;
 
-//    private InitEtudiant(EtudiantRepository etudiantRepository) {
+    //    private InitEtudiant(EtudiantRepository etudiantRepository) {
 //        this.etudiantRepository = etudiantRepository;
 //    } fait directement dans le @RequeryArgsConstructeur en haut
     @Override
@@ -60,7 +60,7 @@ public class InitEtudiant implements CommandLineRunner {
             log.warn("Pas d'etudiants en base de donnees");
             log.warn("Debut creation automatique de {} etudiants", nbEtudiantsToCreate);
 
-            for(int i=0; i<nbEtudiantsToCreate; i++){
+            for (int i = 0; i < nbEtudiantsToCreate; i++) {
                 Etudiant e = genrerateEtudiant();
                 e = etudiantRepository.save(e);
                 e.setEmail(genererEmail(e));
@@ -76,7 +76,7 @@ public class InitEtudiant implements CommandLineRunner {
 //            e1.setDateInscription(LocalDateTime.now());
 //            etudiantRepository.save(e1);
 //            System.out.println("Enregistrement effectué : Abdou Ba");
-        } else{
+        } else {
             log.warn("Il existe deja des etudiants en base, pas d'initialisation");
         }
 
@@ -99,23 +99,23 @@ public class InitEtudiant implements CommandLineRunner {
         String[] nomsTab;
         String[] prenomsTab;
         Genre genre;
-        if(Math.random()<tauxSN){
+        if (Math.random() < tauxSN) {
             e.setIsSenegalais(true);
             nomsTab = DataGenUtils.NOMS_SN;
-            if(Math.random()<tauxHomme){
+            if (Math.random() < tauxHomme) {
                 prenomsTab = DataGenUtils.PRENOMS_H_SN;
                 genre = Genre.MASCULIN;
-            }else{
+            } else {
                 prenomsTab = DataGenUtils.PRENOMS_F_SN;
                 genre = Genre.FEMININ;
             }
-        }else{
+        } else {
             e.setIsSenegalais(false);
-            nomsTab=DataGenUtils.NOMS_AFR;
-            if (Math.random()<tauxHomme){
+            nomsTab = DataGenUtils.NOMS_AFR;
+            if (Math.random() < tauxHomme) {
                 prenomsTab = DataGenUtils.PRENOMS_H_AFR;
                 genre = Genre.MASCULIN;
-            }else{
+            } else {
                 prenomsTab = DataGenUtils.PRENOMS_F_AFR;
                 genre = Genre.FEMININ;
             }
@@ -166,7 +166,7 @@ public class InitEtudiant implements CommandLineRunner {
 //        }
     }
 
-    private String randomValue(String[] tab){
+    private String randomValue(String[] tab) {
         Random random = new Random();
         int position = random.nextInt(tab.length);
         return tab[position];
@@ -196,10 +196,6 @@ public class InitEtudiant implements CommandLineRunner {
 
         return prenom.substring(0, 1) + nom + etudiant.getId() + "@ept.edu.sn";
     }
-
-//    exo
-//    on veut que le nombre d'etudiants soit une variable d'environnement ou on peut modifier ces taux, pareil tauxHomme et tauxSN
-//    generer la date de naissance pas l'age (22 et 35 ans ), email, mot de passe de 5 caracteres (ajoutez champ mot de pass)
-//    pour l'email , le prenom.nom.id, sur l'email on ajoute l'indice par exemple si le nom est Aminata Fall on aura pour l'email afall1@ept.edu.sn
-//    A mettre sur github et envoyer le lien 
 }
+
+
